@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Bull Racing | Полная история команды Формулы-1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .section-header { font-size: 2.7rem; font-weight: 700; letter-spacing: -0.04em; }
+        
+        .timeline-item { position: relative; }
+        .timeline-item:before {
+            content: ''; position: absolute; left: 31px; top: 0; bottom: 0; width: 3px;
+            background: linear-gradient(to bottom, #DA291C, #3B82F6);
+        }
+        .timeline-dot {
+            width: 18px; height: 18px; background: #DA291C;
+            border: 4px solid #0A1628; border-radius: 50%;
+        }
+        
+        .racing-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .racing-card:hover { transform: translateY(-8px); }
+        
+        .gallery-img { transition: transform 0.4s ease; cursor: pointer; }
+        .gallery-img:hover { transform: scale(1.04); }
+        
+        .stat-number { font-variant-numeric: tabular-nums; }
+        
+        .nav-active { color: #DA291C; position: relative; }
+        .nav-active:after {
+            content: ''; position: absolute; bottom: -2px; left: 0;
+            width: 100%; height: 2px; background: #DA291C;
+        }
+    </style>
+</head>
+<body class="bg-[#050D1A] text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full bg-[#0A1628]/95 backdrop-blur-lg border-b border-[#1E3A5F] z-50">
+        <div class="max-w-screen-2xl mx-auto px-8 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-x-3 cursor-pointer" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+                <div class="w-9 h-9 bg-[#DA291C] rounded-full flex items-center justify-center">
+                    <span class="font-black text-2xl">RB</span>
+                </div>
+                <div>
+                    <div class="font-black text-2xl tracking-[-2px]">RED BULL</div>
+                    <div class="text-[10px] text-[#DA291C] font-bold tracking-[3px] -mt-1">RACING</div>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex gap-x-8 text-sm font-medium">
+                <a href="#history" class="hover:text-[#DA291C]">История</a>
+                <a href="#management" class="hover:text-[#DA291C]">Руководство</a>
+                <a href="#drivers" class="hover:text-[#DA291C]">Гонщики</a>
+                <a href="#achievements" class="hover:text-[#DA291C]">Достижения</a>
+                <a href="#gallery" class="hover:text-[#DA291C]">Галерея</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="min-h-screen flex items-center relative pt-16">
+        <div class="absolute inset-0 bg-cover bg-center" 
+             style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/3/3c/Red_Bull_RB2_Formula_1_Race_Car.jpg'); background-position: center 20%;">
+            <div class="absolute inset-0 bg-gradient-to-b from-[#050D1A]/90 via-[#050D1A]/85 to-[#050D1A]"></div>
+        </div>
+        
+        <div class="max-w-screen-2xl mx-auto px-8 relative z-10">
+            <div class="max-w-4xl">
+                <div class="inline-flex items-center px-4 py-1 rounded-full bg-white/5 border border-white/10 mb-6 text-xs tracking-[2px]">
+                    ФОРМУЛА-1 С 2005 ГОДА
+                </div>
+                <h1 class="text-7xl md:text-8xl font-black tracking-[-4.8px] leading-[0.88] mb-4">
+                    RED BULL<br>RACING
+                </h1>
+                <p class="text-3xl md:text-4xl font-light text-white/90 mb-8">Покорители Формулы-1</p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="document.getElementById('history').scrollIntoView({behavior:'smooth'})" 
+                            class="px-9 py-4 bg-white text-[#050D1A] font-semibold rounded-2xl hover:bg-[#DA291C] hover:text-white transition flex items-center gap-x-2">
+                        ПОГРУЗИТЬСЯ В ИСТОРИЮ <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})" 
+                            class="px-8 py-4 border border-white/30 rounded-2xl hover:bg-white/5 transition">
+                        Смотреть галерею
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="bg-[#0A1628] border-y border-[#1E3A5F]">
+        <div class="max-w-screen-2xl mx-auto px-8 py-6 grid grid-cols-2 md:grid-cols-4 gap-px bg-[#1E3A5F]">
+            <div class="bg-[#0A1628] px-6 py-5"><div class="text-5xl font-black text-[#DA291C] stat-number" data-target="130">0</div><div class="text-xs text-white/60 tracking-wider">ПОБЕД В ГРАН-ПРИ</div></div>
+            <div class="bg-[#0A1628] px-6 py-5"><div class="text-5xl font-black text-[#DA291C] stat-number" data-target="111">0</div><div class="text-xs text-white/60 tracking-wider">ПОУЛ-ПОЗИЦИЙ</div></div>
+            <div class="bg-[#0A1628] px-6 py-5"><div class="text-5xl font-black text-[#DA291C] stat-number" data-target="6">0</div><div class="text-xs text-white/60 tracking-wider">ТИТУЛОВ КОНСТРУКТОРОВ</div></div>
+            <div class="bg-[#0A1628] px-6 py-5"><div class="text-5xl font-black text-[#DA291C] stat-number" data-target="8">0</div><div class="text-xs text-white/60 tracking-wider">ТИТУЛОВ ПИЛОТОВ</div></div>
+        </div>
+    </div>
+
+    <!-- История -->
+    <section id="history" class="max-w-screen-2xl mx-auto px-8 py-16">
+        <h2 class="section-header mb-10">История команды</h2>
+        <div class="max-w-3xl space-y-9">
+            <div class="flex gap-6">
+                <div class="w-16"><div class="timeline-dot mx-auto"></div></div>
+                <div>
+                    <span class="font-mono text-xl font-semibold">2005</span>
+                    <h4 class="font-semibold text-xl mt-1">Основание команды</h4>
+                    <p class="text-white/75">Red Bull GmbH покупает Jaguar Racing за символический 1 доллар и входит в Формулу-1.</p>
+                </div>
+            </div>
+            <div class="flex gap-6">
+                <div class="w-16"><div class="timeline-dot mx-auto"></div></div>
+                <div>
+                    <span class="font-mono text-xl font-semibold">2010–2013</span>
+                    <h4 class="font-semibold text-xl mt-1">Эпоха Себастьяна Феттеля</h4>
+                    <p class="text-white/75">Четыре чемпионских титула подряд. Команда становится доминирующей силой в Формуле-1.</p>
+                </div>
+            </div>
+            <div class="flex gap-6">
+                <div class="w-16"><div class="timeline-dot mx-auto"></div></div>
+                <div>
+                    <span class="font-mono text-xl font-semibold">2021–2024</span>
+                    <h4 class="font-semibold text-xl mt-1">Доминирование Макса Ферстаппена</h4>
+                    <p class="text-white/75">RB19 становится одним из самых сильных болидов в истории Формулы-1. Рекордные 21 победа из 22 гонок в 2023 году.</p>
+                </div>
+            </div>
+            <div class="flex gap-6">
+                <div class="w-16"><div class="timeline-dot mx-auto"></div></div>
+                <div>
+                    <span class="font-mono text-xl font-semibold">2025–2026</span>
+                    <h4 class="font-semibold text-xl mt-1">Новый этап</h4>
+                    <p class="text-white/75">Смена руководства и переход на силовые установки Ford. Команда продолжает борьбу за титулы.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Руководство -->
+    <section id="management" class="bg-[#0A1628] py-16 border-y border-[#1E3A5F]">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <h2 class="section-header mb-10">Ключевые фигуры команды</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="racing-card bg-[#111827] border border-[#1E3A5F] rounded-3xl p-7">
+                    <h3 class="font-bold text-xl">Дитрих Матешитц</h3>
+                    <p class="text-[#DA291C] text-sm">Основатель Red Bull GmbH • 1944–2022</p>
+                    <p class="mt-4 text-white/75">Вижинер, который купил команду и вложил в неё огромные средства и страсть.</p>
+                </div>
+                <div class="racing-card bg-[#111827] border border-[#1E3A5F] rounded-3xl p-7">
+                    <h3 class="font-bold text-xl">Кристиан Хорнер</h3>
+                    <p class="text-[#DA291C] text-sm">Team Principal 2005–2025</p>
+                    <p class="mt-4 text-white/75">Привёл команду к первым четырём титулам подряд и создал культуру победы.</p>
+                </div>
+                <div class="racing-card bg-[#111827] border border-[#1E3A5F] rounded-3xl p-7">
+                    <h3 class="font-bold text-xl">Хельмут Марко</h3>
+                    <p class="text-[#DA291C] text-sm">Мотоспортивный советник</p>
+                    <p class="mt-4 text-white/75">Легендарный «охотник за талантами». Именно он привёл в команду Феттеля и Ферстаппена.</p>
+                </div>
+                <div class="racing-card bg-[#111827] border border-[#1E3A5F] rounded-3xl p-7">
+                    <h3 class="font-bold text-xl">Адриан Ньюи</h3>
+                    <p class="text-[#DA291C] text-sm">Главный конструктор 2005–2025</p>
+                    <p class="mt-4 text-white/75">Гений аэродинамики. Создал все чемпионские болиды Red Bull (RB6–RB19).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Гонщики -->
+    <section id="drivers" class="max-w-screen-2xl mx-auto px-8 py-16">
+        <h2 class="section-header mb-10">Легендарные гонщики</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-[#111827] border border-[#1E3A5F] rounded-3xl overflow-hidden">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/Max_Verstappen_%2836132602681%29.jpg" class="w-full h-64 object-cover" alt="Max Verstappen">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold">Макс Ферстаппен</h3>
+                    <p class="text-[#DA291C]">4× Чемпион мира • 2016 — настоящее время</p>
+                    <p class="mt-3 text-white/75">Самый успешный пилот в истории команды. Абсолютный доминатор 2022–2024 годов.</p>
+                </div>
+            </div>
+            <div class="bg-[#111827] border border-[#1E3A5F] rounded-3xl overflow-hidden">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5b/Sebastian_Vettel_Red_Bull_Racing_2013_Silverstone_F1_Test_003.jpg" class="w-full h-64 object-cover" alt="Sebastian Vettel">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold">Себастьян Феттель</h3>
+                    <p class="text-[#DA291C]">4× Чемпион мира • 2009 — 2014</p>
+                    <p class="mt-3 text-white/75">Привёл команду к первым титулам и стал настоящей легендой Red Bull Racing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Достижения -->
+    <section id="achievements" class="bg-[#0A1628] py-16 border-y border-[#1E3A5F]">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <h2 class="section-header mb-10">Достижения и рекорды</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="text-2xl leading-relaxed">
+                    <strong>6×</strong> Чемпионы конструкторов<br>
+                    <strong>8×</strong> Чемпионы мира<br>
+                    <strong>130</strong> побед в Гран-при<br>
+                    <strong>111</strong> поул-позиций<br>
+                    <strong>299</strong> подиумов
+                </div>
+                <div class="text-white/70 text-lg">
+                    Red Bull Racing за короткий срок вошла в элиту Формулы-1 и добилась результатов, которые многие команды не достигали за десятилетия.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section id="gallery" class="max-w-screen-2xl mx-auto px-8 py-16">
+        <h2 class="section-header mb-8">Реальная галерея</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <img onclick="showModal(this.src)" src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Red_Bull_RB2_Formula_1_Race_Car.jpg" class="gallery-img rounded-2xl w-full aspect-video object-cover" alt="">
+            <img onclick="showModal(this.src)" src="https://upload.wikimedia.org/wikipedia/commons/5/5b/Sebastian_Vettel_Red_Bull_Racing_2013_Silverstone_F1_Test_003.jpg" class="gallery-img rounded-2xl w-full aspect-video object-cover" alt="">
+            <img onclick="showModal(this.src)" src="https://upload.wikimedia.org/wikipedia/commons/1/14/Max_Verstappen_%2836132602681%29.jpg" class="gallery-img rounded-2xl w-full aspect-video object-cover" alt="">
+            <img onclick="showModal(this.src)" src="https://upload.wikimedia.org/wikipedia/commons/d/dd/Red_Bull_Racing_Headquarters_-_geograph.org.uk_-_5024887.jpg" class="gallery-img rounded-2xl w-full aspect-video object-cover" alt="">
+        </div>
+        <p class="text-center text-xs text-white/50 mt-6">Все фотографии — реальные снимки с камеры (Wikimedia Commons)</p>
+    </section>
+
+    <!-- Modal -->
+    <div id="modal" onclick="hideModal()" class="hidden fixed inset-0 bg-black/90 z-[100] flex items-center justify-center p-4">
+        <img id="modal-img" class="max-h-[90vh] rounded-2xl shadow-2xl" alt="">
+    </div>
+
+    <script>
+        // Анимация счётчиков
+        function animateCounters() {
+            document.querySelectorAll('.stat-number').forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                let current = 0;
+                const step = Math.ceil(target / 70);
+                
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        counter.textContent = target.toLocaleString('ru-RU');
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = current.toLocaleString('ru-RU');
+                    }
+                }, 25);
+            });
+        }
+
+        // Модальное окно галереи
+        function showModal(src) {
+            const modal = document.getElementById('modal');
+            const img = document.getElementById('modal-img');
+            img.src = src;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function hideModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // Запуск при загрузке
+        window.onload = function() {
+            animateCounters();
+        };
+    </script>
+</body>
+</html>
